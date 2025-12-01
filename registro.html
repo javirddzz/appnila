@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.container {
+    width: 90%;
+    max-width: 350px;
+    margin: 50px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.2);
+    text-align: center;
+}
+.container input, .container button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+.extra-box { margin-top: 20px; }
+.small-btn {
+    background: #4A90E2;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 6px;
+}
+.small-btn:hover { background: #357ABD; }
+</style>
+
+<script>
+// Si ya inició sesión → ir a app
+if (localStorage.getItem("usuarioActivo")) {
+    window.location.href = "index.html";
+}
+</script>
+</head>
+<body>
+
+<div class="container">
+    <h2>Crear Cuenta</h2>
+    <form id="registroForm">
+        <input type="text" id="newUser" placeholder="Nuevo usuario" required>
+        <input type="password" id="newPass" placeholder="Contraseña" required>
+        <button type="submit">Registrar</button>
+    </form>
+
+    <div class="extra-box">
+        <p>¿Ya tienes cuenta?</p>
+        <button class="small-btn" onclick="window.location.href='login.html'">Iniciar sesión</button>
+    </div>
+</div>
+
+<script src="db.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js')
+        .then(reg => console.log('Service Worker registrado', reg))
+        .catch(err => console.log('Error SW', err));
+    });
+}
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    await initDB(); // Inicializar IndexedDB
+
+    const registroForm = document.getElementById("registroForm");
+
+    registroForm.onsubmit = async (e) => {
+        e.preventDefault();
+
+        const usuario = document.getElementById("newUser").value.trim();
+        const pass = document.getElementById("newPass").value.trim();
+
+        if (!usuario || !pass) {
+            alert("Completa todos los campos");
+            return;
+        }
+
+        const creado = await registrarUsuario(usuario, pass);
+
+        if (creado) {
+            alert("Registro exitoso");
+            window.location.href = "login.html";
+        } else {
+            alert("Ese usuario ya existe");
+        }
+    };
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,181 @@
+/* ====== ESTILOS GENERALES ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: #f2f4f7;
+  color: #333;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ====== ENCABEZADO ====== */
+header {
+  background: #2563eb;
+  color: white;
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+header h1 {
+  margin-bottom: 10px;
+  font-size: 26px;
+}
+
+/* ====== MENÚ DE NAVEGACIÓN ====== */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+nav a {
+  background: white;
+  padding: 8px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #2563eb;
+  font-weight: bold;
+  transition: 0.2s;
+  border: 1px solid transparent;
+}
+
+nav a:hover {
+  background: #e0e7ff;
+  border-color: #1d4ed8;
+}
+
+/* ====== SECCIONES ====== */
+section {
+  background: white;
+  padding: 25px;
+  margin: 20px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+section h2 {
+  margin-bottom: 15px;
+  color: #1e3a8a;
+}
+
+section h3 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  color: #1d4ed8;
+}
+
+/* ====== LISTAS ====== */
+ul, ol {
+  margin-left: 20px;
+  margin-top: 10px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+/* ====== BLOQUES DE CÓDIGO ====== */
+pre {
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 15px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+/* ====== FORMULARIOS ====== */
+form {
+  background: white;
+  padding: 25px 30px;
+  width: 320px;
+  margin: 30px auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+}
+
+form h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #1e3a8a;
+}
+
+input {
+  width: 100%;
+  padding: 12px 10px;
+  margin-top: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border-radius: 6px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #1e40af;
+}
+
+#goRegister, #goLogin {
+  background: #e0e7ff;
+  color: #1d4ed8;
+  border: 1px solid #1d4ed8;
+}
+
+#goRegister:hover, #goLogin:hover {
+  background: #c7d2fe;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 600px) {
+  nav {
+    flex-direction: column;
+  }
+
+  section {
+    margin: 10px;
+  }
+
+  form {
+    width: 90%;
+    margin: 20px auto;
+  }
+}
+.extra-box {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.small-btn {
+    padding: 8px 15px;
+    margin-top: 5px;
+    border: none;
+    background: #4a90e2;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.small-btn:hover {
+    background: #357ab8;
+}
